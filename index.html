@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASREN — The Trust Layer for Agentic AI</title>
+  <meta name="description" content="Neutral trust scoring + automatic SLA compensation for AI-to-AI service calls. The Moody's × SWIFT × chargeback infrastructure for AI agents." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0A0A0F;
+      --violet: #7C3AED;
+      --violet-light: #9F67FF;
+      --cyan: #06B6D4;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --card-bg: #111827;
+      --border: #1E293B;
+      --border-hover: #334155;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--violet-light);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: var(--violet);
+      color: var(--text) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--violet-light) !important;
+      color: var(--text) !important;
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 2rem 80px;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124, 58, 237, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 58, 237, 0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 860px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 1rem;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      border-radius: 100px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--violet-light);
+      margin-bottom: 2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-headline {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #F1F5F9 0%, #C4B5FD 50%, #67E8F9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .hero-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 440px;
+      margin: 0 auto 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-form input[type="email"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.875rem 1.25rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .hero-form input[type="email"]:focus {
+      border-color: var(--violet);
+    }
+
+    .hero-form input[type="email"]::placeholder {
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      padding: 0.875rem 1.75rem;
+      background: var(--violet);
+      color: var(--text);
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--violet-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .hero-note {
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    .hero-note strong {
+      color: var(--cyan);
+    }
+
+    .hero-success {
+      display: none;
+      padding: 1rem 1.5rem;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: 10px;
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      max-width: 440px;
+      margin: 0 auto 1rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero-stat-label {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--border);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--violet-light);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1.0625rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── PROBLEM ── */
+    #problem {
+      background: var(--bg);
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .problem-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .problem-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+    }
+
+    .problem-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(124, 58, 237, 0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .problem-card h3 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .problem-card p {
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    /* ── HOW IT WORKS ── */
+    #how {
+      background: linear-gradient(180deg, var(--bg) 0%, #0D0D18 100%);
+      position: relative;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+      position: relative;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .step-card:hover {
+      border-color: rgba(124, 58, 237, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--violet);
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    .step-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .tag {
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(6, 182, 212, 0.1);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    /* ── WHY NOT ── */
+    #why-not {
+      background: var(--bg);
+    }
+
+    .table-wrapper {
+      margin-top: 3rem;
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    thead {
+      background: rgba(124, 58, 237, 0.08);
+    }
+
+    th {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td:first-child {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .td-miss {
+      color: #F87171;
+    }
+
+    .asren-row {
+      background: rgba(124, 58, 237, 0.05);
+    }
+
+    .asren-row td {
+      color: var(--text);
+    }
+
+    .asren-row td:last-child {
+      color: #4ADE80;
+      font-weight: 600;
+    }
+
+    .check-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    /* ── USE CASES ── */
+    #use-cases {
+      background: linear-gradient(180deg, #0D0D18 0%, var(--bg) 100%);
+    }
+
+    .use-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .use-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .use-card:hover {
+      border-color: rgba(6, 182, 212, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .use-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(6, 182, 212, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .use-card h3 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .use-card p {
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    /* ── TRACTION ── */
+    #traction {
+      background: var(--bg);
+    }
+
+    .traction-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3.5rem;
+    }
+
+    .traction-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.25s;
+    }
+
+    .traction-item:hover {
+      border-color: var(--border-hover);
+    }
+
+    .traction-dot {
+      width: 8px;
+      height: 8px;
+      min-width: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      margin-top: 6px;
+    }
+
+    .traction-item p {
+      font-size: 0.9375rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .traction-item p span {
+      color: var(--muted);
+      font-size: 0.8125rem;
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    /* ── PRICING ── */
+    #pricing {
+      background: linear-gradient(180deg, var(--bg) 0%, #0D0D18 100%);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--violet);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, var(--card-bg) 100%);
+    }
+
+    .pricing-card.featured:hover {
+      border-color: var(--violet-light);
+    }
+
+    .pricing-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: var(--violet);
+      border-radius: 100px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      width: fit-content;
+    }
+
+    .pricing-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.8125rem;
+    }
+
+    .pricing-price {
+      font-size: 2.25rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.375rem;
+    }
+
+    .pricing-period {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .pricing-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 1.75rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      flex: 1;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+      margin-bottom: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .pricing-features li::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.5' stroke='%237C3AED' stroke-opacity='.4'/%3E%3Cpath d='m5 8 2 2 4-4' stroke='%237C3AED' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+      margin-top: 1px;
+    }
+
+    .pricing-cta {
+      display: block;
+      text-align: center;
+      margin-top: 2rem;
+      padding: 0.875rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .pricing-cta-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .pricing-cta-outline:hover {
+      border-color: var(--violet);
+      color: var(--violet-light);
+    }
+
+    .pricing-cta-filled {
+      background: var(--violet);
+      color: var(--text);
+    }
+
+    .pricing-cta-filled:hover {
+      background: var(--violet-light);
+    }
+
+    /* ── EARLY ACCESS ── */
+    #early-access {
+      background: #0D0D18;
+    }
+
+    .early-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 4rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .early-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+    }
+
+    .early-box h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .early-box p {
+      color: var(--muted);
+      font-size: 1.0625rem;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.65;
+    }
+
+    .early-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .early-form input[type="email"] {
+      width: 100%;
+      padding: 0.875rem 1.25rem;
+      background: #0A0A0F;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .early-form input[type="email"]:focus {
+      border-color: var(--violet);
+    }
+
+    .early-form input[type="email"]::placeholder {
+      color: var(--muted);
+    }
+
+    .role-select {
+      width: 100%;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .role-btn {
+      flex: 1;
+      min-width: 100px;
+      padding: 0.75rem 1rem;
+      background: #0A0A0F;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .role-btn.active {
+      border-color: var(--violet);
+      color: var(--violet-light);
+      background: rgba(124, 58, 237, 0.08);
+    }
+
+    .role-btn:hover:not(.active) {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .early-success {
+      display: none;
+      padding: 1.25rem 2rem;
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: 12px;
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 1.0625rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .footer-logo span {
+      color: var(--violet-light);
+    }
+
+    .footer-copy {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 0 1.25rem;
+      }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(10, 10, 15, 0.97);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        gap: 0;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border);
+        z-index: 99;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+      }
+
+      .nav-cta {
+        margin: 0.5rem 1.25rem;
+        padding: 0.75rem 1.25rem !important;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .nav-hamburger {
+        display: flex;
+      }
+
+      section {
+        padding: 70px 1.25rem;
+      }
+
+      .hero-stats {
+        gap: 1.5rem;
+      }
+
+      .early-box {
+        padding: 2.5rem 1.5rem;
+      }
+
+      .table-wrapper {
+        font-size: 0.875rem;
+      }
+
+      th, td {
+        padding: 0.875rem 1rem;
+      }
+
+      .hero-divider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-form input[type="email"] {
+        min-width: auto;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      margin-left: 1rem;
+    }
+    .lang-sep {
+      color: var(--border);
+      font-size: 0.875rem;
+    }
+    .lang-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0.25rem 0.375rem;
+      border-radius: 4px;
+      transition: color 0.2s;
+      letter-spacing: 0.05em;
+    }
+    .lang-btn.active {
+      color: var(--violet-light);
+    }
+    .lang-btn:hover:not(.active) {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">AS<span>REN</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#problem" id="nav-problem">Problem</a></li>
+      <li><a href="#how" id="nav-how">How It Works</a></li>
+      <li><a href="#pricing" id="nav-pricing">Pricing</a></li>
+      <li><a href="#early-access" class="nav-cta" id="nav-cta">Early Access</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" data-lang="ja">JP</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span id="hero-badge-text">Independent Quality Ratings for AI Services</span>
+      </div>
+      <h1 class="hero-headline" id="hero-headline">Your AI calls other AIs.<br />Who checks their work?</h1>
+      <p class="hero-sub" id="hero-sub">ASREN independently rates every AI service your system relies on — and automatically refunds you when one fails to deliver what it promised.</p>
+
+      <div class="hero-success" id="heroSuccess">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="display:inline;vertical-align:middle;margin-right:8px"><circle cx="10" cy="10" r="10" fill="#06B6D4" fill-opacity=".15"/><path d="m6 10 3 3 5-5" stroke="#06B6D4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        You're on the list! We'll be in touch soon.
+      </div>
+
+      <form class="hero-form" id="heroForm">
+        <input type="email" id="hero-form-email" placeholder="your@email.com" required />
+        <button type="submit" class="btn-primary" id="hero-form-btn">Request Early Access</button>
+      </form>
+      <p class="hero-note" id="hero-note">First <strong>50 AI service providers</strong> and <strong>20 enterprise teams</strong> only.</p>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value" id="stat-1-value">Aug 2026</div>
+          <div class="hero-stat-label" id="stat-1-label">EU AI Rules Take Effect</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" id="stat-2-value">0</div>
+          <div class="hero-stat-label" id="stat-2-label">Direct Competitors</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" id="stat-3-value">Live</div>
+          <div class="hero-stat-label" id="stat-3-label">AI-to-AI Payment Infrastructure</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label" id="problem-label">The Problem</span>
+        <h2 class="section-title" id="problem-title">AI systems now hire other AI services — blindly</h2>
+        <p class="section-sub" id="problem-sub">Today's AI systems automatically call dozens of external AI services to get work done. There's no way to check their quality in advance, no record when something goes wrong, and no refund when they fail.</p>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-card fade-up fade-up-delay-1">
+          <div class="problem-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" fill="#7C3AED"/>
+            </svg>
+          </div>
+          <h3 id="p1-title">You have no idea if an AI service is any good</h3>
+          <p id="p1-body">"High quality" and "99.9% uptime" claims come straight from the vendor's marketing team. There's no independent test. One unreliable service can cause your entire AI system to fail — silently, and at scale.</p>
+        </div>
+
+        <div class="problem-card fade-up fade-up-delay-2">
+          <div class="problem-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z" fill="#7C3AED"/>
+            </svg>
+          </div>
+          <h3 id="p2-title">When an AI service fails, you pay the price</h3>
+          <p id="p2-body">If an AI service you depend on delivers slow, inaccurate, or broken results, there's no way to prove it happened, no record to point to, and no automatic refund. The loss is yours alone.</p>
+        </div>
+
+        <div class="problem-card fade-up fade-up-delay-3">
+          <div class="problem-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" fill="#7C3AED"/>
+            </svg>
+          </div>
+          <h3 id="p3-title">New EU regulations require proof of who you used</h3>
+          <p id="p3-body">Starting August 2026, EU law requires businesses using AI in automated decisions to document every external AI service they relied on. Without a system like ASREN, passing an audit becomes nearly impossible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label" id="how-label">How It Works</span>
+        <h2 class="section-title" id="how-title">Three simple steps.<br />Complete protection.</h2>
+        <p class="section-sub" id="how-sub">ASREN checks every AI service before your system uses it, and automatically handles refunds when something goes wrong.</p>
+      </div>
+
+      <div class="how-steps">
+        <div class="step-card fade-up fade-up-delay-1">
+          <div class="step-number">01</div>
+          <h3 id="s1-title">Check before you call</h3>
+          <p id="s1-body">Before your AI system contacts any external AI service, it asks ASREN: "Is this service reliable?" ASREN responds instantly with a trust rating based on real, independent testing.</p>
+          <div class="step-tags">
+            <span class="tag" id="s1-t1">Instant pre-call check</span>
+            <span class="tag" id="s1-t2">Response in under 50ms</span>
+          </div>
+        </div>
+
+        <div class="step-card fade-up fade-up-delay-2">
+          <div class="step-number">02</div>
+          <h3 id="s2-title">Get a real quality score</h3>
+          <p id="s2-body">ASREN rates each AI service on five factors: accuracy, speed, price consistency, security, and legal compliance — all verified by independent testing, not vendor claims.</p>
+          <div class="step-tags">
+            <span class="tag" id="s2-t1">5-factor rating</span>
+            <span class="tag" id="s2-t2">Independently verified</span>
+          </div>
+        </div>
+
+        <div class="step-card fade-up fade-up-delay-3">
+          <div class="step-number">03</div>
+          <h3 id="s3-title">Get paid back automatically</h3>
+          <p id="s3-body">If a service fails to deliver what it promised, ASREN detects it and sends a refund automatically — via Stripe or blockchain payment. No forms, no back-and-forth, no lawyers.</p>
+          <div class="step-tags">
+            <span class="tag" id="s3-t1">Automatic refunds</span>
+            <span class="tag" id="s3-t2">Stripe or blockchain</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY NOT X -->
+  <section id="why-not">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label" id="comp-label">Why Not Just Use...</span>
+        <h2 class="section-title" id="comp-title">Isn't there already a tool for this?</h2>
+        <p class="section-sub" id="comp-sub">Other tools each solve one piece of the puzzle. ASREN is the only solution that combines independent quality ratings with automatic refunds.</p>
+      </div>
+
+      <div class="table-wrapper fade-up" style="transition-delay:0.15s">
+        <table>
+          <thead>
+            <tr>
+              <th id="th-solution">Tool</th>
+              <th id="th-does">What it does</th>
+              <th id="th-misses">What it cannot do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>MCP</td>
+              <td id="r1-does">Lets AI systems connect to each other</td>
+              <td class="td-miss" id="r1-miss">No quality ratings or refunds</td>
+            </tr>
+            <tr>
+              <td>LangChain</td>
+              <td id="r2-does">Coordinates multiple AI systems</td>
+              <td class="td-miss" id="r2-miss">Can't rate vendors it depends on (conflict of interest)</td>
+            </tr>
+            <tr>
+              <td>Cloudflare</td>
+              <td id="r3-does">Checks if a server is online</td>
+              <td class="td-miss" id="r3-miss">No quality judgment or refund handling</td>
+            </tr>
+            <tr>
+              <td>Stripe</td>
+              <td id="r4-does">Processes payments between parties</td>
+              <td class="td-miss" id="r4-miss">Can't detect service failures or rate AI quality</td>
+            </tr>
+            <tr>
+              <td>Vendor self-reporting</td>
+              <td id="r5-does">Vendor claims about their own service</td>
+              <td class="td-miss" id="r5-miss">No independent verification</td>
+            </tr>
+            <tr class="asren-row">
+              <td>
+                <span style="color: var(--violet-light); font-weight: 800;">ASREN</span>
+              </td>
+              <td id="rasren-does">Independent quality ratings + automatic refunds</td>
+              <td style="color: #4ADE80; font-weight: 600;">
+                <span class="check-icon" id="rasren-miss">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#4ADE80" fill-opacity=".12"/><path d="m4.5 8 2.5 2.5 4.5-4.5" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Full coverage
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section id="use-cases">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label" id="uc-label">Who Uses ASREN</span>
+        <h2 class="section-title" id="uc-title">Built for everyone in the AI supply chain</h2>
+        <p class="section-sub" id="uc-sub">Whether your team builds AI systems, provides AI services, or oversees AI compliance — ASREN is designed for you.</p>
+      </div>
+
+      <div class="use-cases-grid">
+        <div class="use-card fade-up fade-up-delay-1">
+          <div class="use-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" fill="#06B6D4"/>
+            </svg>
+          </div>
+          <h3 id="uc1-title">Teams that build AI systems</h3>
+          <p id="uc1-body">Know the quality of every external AI service you depend on, and get automatic refunds when one underperforms. Keep a complete record of every AI service used — ready for any audit.</p>
+        </div>
+
+        <div class="use-card fade-up fade-up-delay-2">
+          <div class="use-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#06B6D4"/>
+            </svg>
+          </div>
+          <h3 id="uc2-title">AI service providers</h3>
+          <p id="uc2-body">Get independently certified and earn the ASREN quality badge. Display it to potential customers as proof your service delivers what it promises. Turn reliability into a sales advantage.</p>
+        </div>
+
+        <div class="use-card fade-up fade-up-delay-3">
+          <div class="use-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l6 2.67V11c0 3.66-2.45 7.12-6 8.45C8.45 18.12 6 14.66 6 11V7.67L12 5z" fill="#06B6D4"/>
+            </svg>
+          </div>
+          <h3 id="uc3-title">Legal and compliance teams</h3>
+          <p id="uc3-body">ASREN automatically logs every AI service your company used — with timestamps, quality scores, and provider details. Generate EU AI Act compliance reports in one click.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACTION / WHY NOW -->
+  <section id="traction">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label" id="why-label">Why Now</span>
+        <h2 class="section-title" id="why-title">The market is wide open.<br />That won't last.</h2>
+        <p class="section-sub" id="why-sub">Four things are happening at once that make ASREN essential infrastructure right now.</p>
+      </div>
+
+      <div class="traction-grid">
+        <div class="traction-item fade-up fade-up-delay-1">
+          <div class="traction-dot" style="background: #F87171;"></div>
+          <p>
+            <strong id="t1-head">EU AI law enforcement starts August 2026</strong>
+            <span id="t1-body">Any business using AI in automated decisions must document every external AI service they used. Penalties for non-compliance reach €30M or 6% of global revenue.</span>
+          </p>
+        </div>
+
+        <div class="traction-item fade-up fade-up-delay-2">
+          <div class="traction-dot" style="background: #4ADE80;"></div>
+          <p>
+            <strong id="t2-head">AI systems already pay each other — trust is next</strong>
+            <span id="t2-body">Stripe, Visa, and Coinbase launched infrastructure for AI-to-AI payments in 2025–2026. The payment rails are ready. The missing piece is knowing which services are actually trustworthy.</span>
+          </p>
+        </div>
+
+        <div class="traction-item fade-up fade-up-delay-3">
+          <div class="traction-dot" style="background: var(--cyan);"></div>
+          <p>
+            <strong id="t3-head">Global standards are being written right now</strong>
+            <span id="t3-body">The Internet standards body (IETF) is drafting the first rules for how AI systems should verify each other. The company that shapes this standard becomes the default — like Google became the default search engine.</span>
+          </p>
+        </div>
+
+        <div class="traction-item fade-up fade-up-delay-1">
+          <div class="traction-dot" style="background: var(--violet-light);"></div>
+          <p>
+            <strong id="t4-head">No one else is doing this yet</strong>
+            <span id="t4-body">This category of software doesn't exist yet. No dominant player. No established standard. The first company to solve this problem well will own the market.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label" id="price-label">Pricing</span>
+        <h2 class="section-title" id="price-title">Simple plans.<br />Pays for itself fast.</h2>
+        <p class="section-sub" id="price-sub">A single AI service failure can bring your product down for hours. ASREN typically pays for itself the first time it catches a problem.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card fade-up fade-up-delay-1">
+          <div class="pricing-name" id="p-v-name">Provider Certification</div>
+          <div class="pricing-price">$1,000</div>
+          <div class="pricing-period" id="p-v-period">per month</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li id="p-v-f1">ASREN quality badge on your service listing</li>
+            <li id="p-v-f2">Listed in the public ASREN directory</li>
+            <li id="p-v-f3">Ongoing independent quality monitoring</li>
+            <li id="p-v-f4">Official certification document</li>
+            <li id="p-v-f5">Quarterly performance report</li>
+          </ul>
+          <button class="pricing-cta pricing-cta-outline" id="p-v-cta" onclick="document.getElementById('early-access').scrollIntoView({behavior:'smooth'})">Apply as a Provider</button>
+        </div>
+
+        <div class="pricing-card featured fade-up fade-up-delay-2">
+          <div class="pricing-badge" id="p-b-badge">Most Popular</div>
+          <div class="pricing-name" id="p-b-name">Buyer Plan</div>
+          <div class="pricing-price">$10,000</div>
+          <div class="pricing-period" id="p-b-period">per month</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li id="p-b-f1">Unlimited quality score lookups</li>
+            <li id="p-b-f2">Real-time failure detection</li>
+            <li id="p-b-f3">Automatic refunds when services fail</li>
+            <li id="p-b-f4">Full usage log for every AI service call</li>
+            <li id="p-b-f5">EU AI Act compliance report (one click)</li>
+            <li id="p-b-f6">Instant alerts + developer API access</li>
+          </ul>
+          <button class="pricing-cta pricing-cta-filled" id="p-b-cta" onclick="document.getElementById('early-access').scrollIntoView({behavior:'smooth'})">Get Buyer Access</button>
+        </div>
+
+        <div class="pricing-card fade-up fade-up-delay-3">
+          <div class="pricing-name" id="p-e-name">Enterprise</div>
+          <div class="pricing-price" id="p-e-price">Custom</div>
+          <div class="pricing-period" id="p-e-period">volume pricing</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li id="p-e-f1">Dedicated dispute resolution service</li>
+            <li id="p-e-f2">Custom-branded compliance reports</li>
+            <li id="p-e-f3">Private on-site deployment available</li>
+            <li id="p-e-f4">Custom quality scoring criteria</li>
+            <li id="p-e-f5">Court-ready audit documentation</li>
+            <li id="p-e-f6">Dedicated account manager + legal support</li>
+          </ul>
+          <button class="pricing-cta pricing-cta-outline" id="p-e-cta" onclick="document.getElementById('early-access').scrollIntoView({behavior:'smooth'})">Talk to Enterprise Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EARLY ACCESS -->
+  <section id="early-access">
+    <div class="container">
+      <div class="early-box fade-up">
+        <span class="section-label" id="ea-label">Early Access</span>
+        <h2 id="ea-title">Help build the standard<br />everyone will rely on.</h2>
+        <p id="ea-body">We're accepting the first 50 AI service providers and 20 enterprise buyers. Early members will directly shape how ASREN rates quality, what the certification standard looks like, and how refunds are handled.</p>
+
+        <div class="early-success" id="earlySuccess">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="display:inline;vertical-align:middle;margin-right:8px"><circle cx="10" cy="10" r="10" fill="#06B6D4" fill-opacity=".15"/><path d="m6 10 3 3 5-5" stroke="#06B6D4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ✓ You're on the list! We'll reach out within 48 hours.
+        </div>
+
+        <form class="early-form" id="earlyForm">
+          <input type="email" id="ea-email" placeholder="your@company.com" required />
+
+          <div class="role-select" id="roleSelect">
+            <button type="button" class="role-btn active" data-role="vendor" id="ea-role-vendor">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="display:inline;vertical-align:middle;margin-right:4px"><path d="M7 1L1.5 4v3c0 3.31 2.33 6.41 5.5 7.17C10.17 13.41 12.5 10.31 12.5 7V4L7 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              Provider
+            </button>
+            <button type="button" class="role-btn" data-role="buyer" id="ea-role-buyer-btn">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="display:inline;vertical-align:middle;margin-right:4px"><path d="M2 2h10l-1.5 7H3.5L2 2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="12" r="1" fill="currentColor"/></svg>
+              Buyer
+            </button>
+            <button type="button" class="role-btn" data-role="investor" id="ea-role-investor">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="display:inline;vertical-align:middle;margin-right:4px"><path d="M2 10l4-4 3 3 3-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Investor
+            </button>
+          </div>
+
+          <button type="submit" class="btn-primary" id="ea-submit" style="width:100%;padding:1rem;font-size:1rem;">Request Early Access</button>
+        </form>
+
+        <p id="ea-note" style="font-size:0.8125rem;color:var(--muted);margin-top:1rem;">No spam. No sales pressure. Just an honest conversation about whether ASREN is a good fit for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">AS<span>REN</span></div>
+        <div class="footer-copy" id="footer-copy">AI Service Quality Ratings &amp; Automatic Refunds · © 2026</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#" id="footer-docs">Docs</a></li>
+        <li><a href="#" id="footer-registry">Directory</a></li>
+        <li><a href="#" id="footer-contact">Contact</a></li>
+        <li><a href="#" id="footer-privacy">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // ── NAV HAMBURGER ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ── HERO FORM ──
+    const heroForm = document.getElementById('heroForm');
+    const heroSuccess = document.getElementById('heroSuccess');
+
+    heroForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      heroForm.style.display = 'none';
+      heroSuccess.style.display = 'block';
+    });
+
+    // ── EARLY ACCESS FORM ──
+    const earlyForm = document.getElementById('earlyForm');
+    const earlySuccess = document.getElementById('earlySuccess');
+    const roleSelect = document.getElementById('roleSelect');
+    let selectedRole = 'vendor';
+
+    roleSelect.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        roleSelect.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedRole = btn.dataset.role;
+      });
+    });
+
+    earlyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      earlyForm.style.display = 'none';
+      earlySuccess.style.display = 'block';
+    });
+
+    // ── INTERSECTION OBSERVER (FADE-IN) ──
+    const fadeEls = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── HERO IMMEDIATE VISIBILITY ──
+    document.querySelectorAll('#hero .fade-up').forEach(el => {
+      el.classList.add('visible');
+    });
+
+    // ── NAV SCROLL STATE ──
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        nav.style.borderBottomColor = '#1E293B';
+      } else {
+        nav.style.borderBottomColor = 'transparent';
+      }
+    }, { passive: true });
+
+    // ── LANGUAGE TOGGLE ──
+    let currentLang = 'en';
+
+    const translations = {
+      en: {
+        'page-title': 'ASREN — Know Which AI Services You Can Trust',
+        'nav-problem': 'Problem',
+        'nav-how': 'How It Works',
+        'nav-pricing': 'Pricing',
+        'nav-cta': 'Get Early Access',
+        'hero-badge': 'Independent Quality Ratings for AI Services',
+        'hero-headline': 'Your AI calls other AIs.<br />Who checks their work?',
+        'hero-sub': 'ASREN independently rates every AI service your system relies on — and automatically refunds you when one fails to deliver what it promised.',
+        'hero-success': "You're on the list! We'll be in touch soon.",
+        'hero-form-placeholder': 'your@email.com',
+        'hero-form-btn': 'Request Early Access',
+        'hero-note': 'First <strong>50 AI service providers</strong> and <strong>20 enterprise teams</strong> only.',
+        'stat-1-value': 'Aug 2026',
+        'stat-1-label': 'EU AI Rules Take Effect',
+        'stat-2-value': '0',
+        'stat-2-label': 'Direct Competitors',
+        'stat-3-value': 'Live',
+        'stat-3-label': 'AI-to-AI Payment Infrastructure',
+        'problem-label': 'The Problem',
+        'problem-title': 'AI systems now hire other AI services — blindly',
+        'problem-sub': "Today's AI systems automatically call dozens of external AI services to get work done. There's no way to check their quality in advance, no record when something goes wrong, and no refund when they fail.",
+        'p1-title': 'You have no idea if an AI service is any good',
+        'p1-body': "Quality claims come straight from the vendor's marketing team. There's no independent test. One unreliable service can cause your entire AI system to fail — silently, and at scale.",
+        'p2-title': 'When an AI service fails, you pay the price',
+        'p2-body': "If an AI service you depend on delivers slow, inaccurate, or broken results, there's no way to prove it happened, no record to point to, and no automatic refund. The loss is yours alone.",
+        'p3-title': 'New EU regulations require proof of who you used',
+        'p3-body': 'Starting August 2026, EU law requires businesses using AI in automated decisions to document every external AI service they relied on. Without a system like ASREN, passing an audit becomes nearly impossible.',
+        'how-label': 'How It Works',
+        'how-title': 'Three simple steps.<br />Complete protection.',
+        'how-sub': 'ASREN checks every AI service before your system uses it, and automatically handles refunds when something goes wrong.',
+        's1-title': 'Check before you call',
+        's1-body': "Before your AI system contacts any external AI service, it asks ASREN: 'Is this service reliable?' ASREN responds instantly with a trust rating based on real, independent testing.",
+        's1-t1': 'Instant pre-call check',
+        's1-t2': 'Response in under 50ms',
+        's2-title': 'Get a real quality score',
+        's2-body': "ASREN rates each AI service on five factors: accuracy, speed, price consistency, security, and legal compliance — all verified by independent testing, not vendor claims.",
+        's2-t1': '5-factor rating',
+        's2-t2': 'Independently verified',
+        's3-title': 'Get paid back automatically',
+        's3-body': "If a service fails to deliver what it promised, ASREN detects it and sends a refund automatically — via Stripe or blockchain payment. No forms, no back-and-forth, no lawyers.",
+        's3-t1': 'Automatic refunds',
+        's3-t2': 'Stripe or blockchain',
+        'comp-label': 'Why Not Just Use...',
+        'comp-title': "Isn't there already a tool for this?",
+        'comp-sub': 'Other tools each solve one piece of the puzzle. ASREN is the only solution that combines independent quality ratings with automatic refunds.',
+        'th-solution': 'Tool',
+        'th-does': 'What it does',
+        'th-misses': 'What it cannot do',
+        'r1-does': 'Lets AI systems connect to each other',
+        'r1-miss': 'No quality ratings or refunds',
+        'r2-does': 'Coordinates multiple AI systems',
+        'r2-miss': "Can't rate vendors it depends on (conflict of interest)",
+        'r3-does': 'Checks if a server is online',
+        'r3-miss': 'No quality judgment or refund handling',
+        'r4-does': 'Processes payments between parties',
+        'r4-miss': "Can't detect service failures or rate AI quality",
+        'r5-does': 'Vendor claims about their own service',
+        'r5-miss': 'No independent verification',
+        'rasren-does': 'Independent quality ratings + automatic refunds',
+        'rasren-miss': 'Full coverage',
+        'uc-label': 'Who Uses ASREN',
+        'uc-title': 'Built for everyone in the AI supply chain',
+        'uc-sub': 'Whether your team builds AI systems, provides AI services, or oversees AI compliance — ASREN is designed for you.',
+        'uc1-title': 'Teams that build AI systems',
+        'uc1-body': 'Know the quality of every external AI service you depend on, and get automatic refunds when one underperforms. Keep a complete record of every AI service used — ready for any audit.',
+        'uc2-title': 'AI service providers',
+        'uc2-body': "Get independently certified and earn the ASREN quality badge. Display it to potential customers as proof your service delivers what it promises. Turn reliability into a sales advantage.",
+        'uc3-title': 'Legal and compliance teams',
+        'uc3-body': 'ASREN automatically logs every AI service your company used — with timestamps, quality scores, and provider details. Generate EU AI Act compliance reports in one click.',
+        'why-label': 'Why Now',
+        'why-title': "The market is wide open.<br />That won't last.",
+        'why-sub': 'Four things are happening at once that make ASREN essential infrastructure right now.',
+        't1-head': 'EU AI law enforcement starts August 2026',
+        't1-body': 'Any business using AI in automated decisions must document every external AI service they used. Penalties for non-compliance reach €30M or 6% of global revenue.',
+        't2-head': 'AI systems already pay each other — trust is next',
+        't2-body': 'Stripe, Visa, and Coinbase launched infrastructure for AI-to-AI payments in 2025–2026. The payment rails are ready. The missing piece is knowing which services are actually trustworthy.',
+        't3-head': 'Global standards are being written right now',
+        't3-body': 'The Internet standards body (IETF) is drafting the first rules for how AI systems should verify each other. The company that shapes this standard becomes the default — like Google became the default search engine.',
+        't4-head': 'No one else is doing this yet',
+        't4-body': "This category of software doesn't exist yet. No dominant player. No established standard. The first company to solve this problem well will own the market.",
+        'price-label': 'Pricing',
+        'price-title': 'Simple plans.<br />Pays for itself fast.',
+        'price-sub': 'A single AI service failure can bring your product down for hours. ASREN typically pays for itself the first time it catches a problem.',
+        'p1-name': 'Provider Certification',
+        'p1-period': 'per month',
+        'p1-f1': 'ASREN quality badge on your service listing',
+        'p1-f2': 'Listed in the public ASREN directory',
+        'p1-f3': 'Ongoing independent quality monitoring',
+        'p1-f4': 'Official certification document',
+        'p1-f5': 'Quarterly performance report',
+        'p1-cta': 'Apply as a Provider',
+        'p2-badge': 'Most Popular',
+        'p2-name': 'Buyer Plan',
+        'p2-period': 'per month',
+        'p2-f1': 'Unlimited quality score lookups',
+        'p2-f2': 'Real-time failure detection',
+        'p2-f3': 'Automatic refunds when services fail',
+        'p2-f4': 'Full usage log for every AI service call',
+        'p2-f5': 'EU AI Act compliance report (one click)',
+        'p2-f6': 'Instant alerts + developer API access',
+        'p2-cta': 'Get Buyer Access',
+        'p3-name': 'Enterprise',
+        'p3-price': 'Custom',
+        'p3-period': 'volume pricing',
+        'p3-f1': 'Dedicated dispute resolution service',
+        'p3-f2': 'Custom-branded compliance reports',
+        'p3-f3': 'Private on-site deployment available',
+        'p3-f4': 'Custom quality scoring criteria',
+        'p3-f5': 'Court-ready audit documentation',
+        'p3-f6': 'Dedicated account manager + legal support',
+        'p3-cta': 'Talk to Enterprise Sales',
+        'ea-label': 'Early Access',
+        'ea-title': "Help build the standard<br />everyone will rely on.",
+        'ea-body': "We're accepting the first 50 AI service providers and 20 enterprise buyers. Early members will directly shape how ASREN rates quality, what the certification standard looks like, and how refunds are handled.",
+        'ea-success': "You're on the list! We'll reach out within 48 hours.",
+        'ea-placeholder': 'your@company.com',
+        'ea-role-vendor': 'Provider',
+        'ea-role-buyer': 'Buyer',
+        'ea-role-investor': 'Investor',
+        'ea-submit': 'Request Early Access',
+        'ea-note': "No spam. No sales pressure. Just an honest conversation about whether ASREN is a good fit for you.",
+        'footer-copy': 'AI Service Quality Ratings & Automatic Refunds · © 2026',
+        'footer-docs': 'Docs',
+        'footer-registry': 'Directory',
+        'footer-contact': 'Contact',
+        'footer-privacy': 'Privacy',
+      },
+      ja: {
+        'page-title': 'ASREN — 信頼できるAIサービスを見極める',
+        'nav-problem': '課題',
+        'nav-how': '仕組み',
+        'nav-pricing': '料金',
+        'nav-cta': '早期アクセス',
+        'hero-badge': 'AIサービスの第三者品質評価',
+        'hero-headline': 'あなたのAIは他のAIを使っている。<br />その品質、誰が確かめる？',
+        'hero-sub': 'ASRENは、あなたのシステムが依存するすべてのAIサービスを独立した立場で評価します。約束通りに動かなければ、自動で返金します。',
+        'hero-success': 'リストに追加しました！近日中にご連絡します。',
+        'hero-form-placeholder': 'your@email.com',
+        'hero-form-btn': '早期アクセスを申し込む',
+        'hero-note': '先着 <strong>AIサービス提供者50社</strong> と <strong>企業利用チーム20社</strong> のみ。',
+        'stat-1-value': '2026年8月',
+        'stat-1-label': 'EU AI規制が施行',
+        'stat-2-value': '0',
+        'stat-2-label': '直接競合なし',
+        'stat-3-value': '稼働中',
+        'stat-3-label': 'AI間決済インフラ',
+        'problem-label': '課題',
+        'problem-title': 'AIシステムは今、他のAIサービスを「丸投げ」で使っている',
+        'problem-sub': '現代のAIシステムは、自動的に数十もの外部AIサービスを呼び出して仕事をこなします。しかし事前に品質を確かめる方法がなく、何か問題が起きても記録もなく、返金もありません。',
+        'p1-title': '使うAIサービスの品質がわからない',
+        'p1-body': '「高品質」「99.9%稼働」といった謳い文句は、すべてベンダーの自己申告です。第三者の検証はありません。信頼性の低いサービスが1つあるだけで、AIシステム全体が静かに壊れていきます。',
+        'p2-title': 'AIサービスが失敗しても、損するのはあなた',
+        'p2-body': '依存しているAIサービスが遅い・不正確・壊れている結果を返しても、それを証明する記録がなく、返金を求める手段もありません。すべての損失があなたの負担になります。',
+        'p3-title': 'EUの新法律で「使ったAIの記録」が義務化',
+        'p3-body': '2026年8月から、自動化された意思決定にAIを使う企業は、利用したすべての外部AIサービスを記録・証明することが法律で義務付けられます。記録がなければ、監査を通過できません。',
+        'how-label': '仕組み',
+        'how-title': 'たった3ステップ。<br />完全な保護。',
+        'how-sub': 'ASRENはAIサービスを使う前に品質を確認し、問題が起きたときは自動で返金処理します。',
+        's1-title': '使う前にチェック',
+        's1-body': 'あなたのAIシステムが外部のAIサービスを呼び出す前に、ASRENに「このサービスは信頼できますか？」と確認します。ASRENは独立したテスト結果をもとに、瞬時に評価スコアを返します。',
+        's1-t1': '呼び出し前に自動確認',
+        's1-t2': '50ミリ秒以内に回答',
+        's2-title': '5つの指標で評価',
+        's2-body': 'ASRENは各AIサービスを「精度」「速度」「料金の安定性」「セキュリティ」「法令遵守」の5項目で評価します。すべてベンダーの主張ではなく、独立した検証結果です。',
+        's2-t1': '5項目評価',
+        's2-t2': '第三者による独立検証',
+        's3-title': '問題があれば自動返金',
+        's3-body': 'AIサービスが約束した品質を守れなかった場合、ASRENが自動的に検知して返金を実行します。StripeまたはブロックチェーンでOK。手続き不要、問い合わせ不要、弁護士不要。',
+        's3-t1': '自動返金',
+        's3-t2': 'Stripe またはブロックチェーン',
+        'comp-label': '他のツールと何が違うのか',
+        'comp-title': '既存のツールで代替できないのか？',
+        'comp-sub': '他のツールはそれぞれ一部の問題しか解決しません。「独立した品質評価」と「自動返金」を両方提供するのはASRENだけです。',
+        'th-solution': 'ツール',
+        'th-does': 'できること',
+        'th-misses': 'できないこと',
+        'r1-does': 'AIシステム同士を接続する規格',
+        'r1-miss': '品質評価も返金機能もない',
+        'r2-does': '複数のAIシステムを調整・実行',
+        'r2-miss': '依存するベンダーを評価できない（利益相反）',
+        'r3-does': 'サーバーがオンラインか確認',
+        'r3-miss': '品質の判断も返金処理もできない',
+        'r4-does': '支払いの処理',
+        'r4-miss': 'AIサービスの失敗検知や品質評価はできない',
+        'r5-does': 'ベンダー自身による品質の主張',
+        'r5-miss': '独立した検証がない',
+        'rasren-does': '独立した品質評価 + 自動返金',
+        'rasren-miss': 'すべてカバー',
+        'uc-label': '誰のためのサービスか',
+        'uc-title': 'AIに関わるすべての人のために',
+        'uc-sub': 'AIシステムを作る側でも、提供する側でも、監査する側でも——ASRENはあなたの業務を守ります。',
+        'uc1-title': 'AIシステムを開発・運用するチーム',
+        'uc1-body': '利用するすべての外部AIサービスの品質を事前に確認し、問題があれば自動返金を受け取れます。利用履歴はすべて記録され、いつでも監査に提出できます。',
+        'uc2-title': 'AIサービスを提供する企業',
+        'uc2-body': 'ASRENの第三者認証を取得し、「品質保証済み」バッジを掲載。ベンダーの自己申告ではなく、独立した証明で信頼を勝ち取り、企業契約を獲得しましょう。',
+        'uc3-title': '法務・コンプライアンス担当者',
+        'uc3-body': 'ASRENは利用したすべてのAIサービスを、日時・品質スコア・提供者情報とともに自動記録します。EU AI法対応のレポートをワンクリックで生成できます。',
+        'why-label': 'なぜ今か',
+        'why-title': "チャンスは今だけ。<br />時間は限られています。",
+        'why-sub': '今同時に起きている4つの変化が、ASRENを必須インフラにしています。',
+        't1-head': 'EU AI法の施行が2026年8月に迫っている',
+        't1-body': '自動化された意思決定にAIを使う企業は、利用したすべての外部AIサービスを記録・証明する義務があります。違反した場合、最大3,000万ユーロまたは全世界売上の6%の制裁金。',
+        't2-head': 'AI同士の支払いインフラはすでに存在する',
+        't2-body': 'Stripe・Visa・CoinbaseがAI間の自動決済インフラを2025〜2026年に相次いで開始。お金のやり取りはできるようになった。次に必要なのは「信頼できる相手を見つける仕組み」です。',
+        't3-head': '国際標準が今まさに作られている',
+        't3-body': 'インターネット標準を決める国際機関（IETF）が、AIシステム同士が互いを検証するルールの草案を作成中です。この標準を最初に形作った企業が、デフォルトの選択肢になります。',
+        't4-head': '2026年第1四半期時点で直接競合はゼロ',
+        't4-body': 'このカテゴリのソフトウェアはまだ存在しません。市場を支配しているプレイヤーも、確立された標準もない。最初にこの問題をうまく解決した企業が市場を獲得します。',
+        'price-label': '料金プラン',
+        'price-title': 'シンプルな料金。<br />すぐに元が取れる。',
+        'price-sub': 'AIサービスが1回失敗するだけで、製品が何時間も止まることがあります。ASRENは最初の問題検知で料金の元を取れます。',
+        'p1-name': 'サービス提供者プラン',
+        'p1-period': '月額',
+        'p1-f1': 'サービス一覧ページにASREN品質バッジを掲載',
+        'p1-f2': 'ASRENの公開ディレクトリに登録',
+        'p1-f3': '継続的な独立品質モニタリング',
+        'p1-f4': '品質認証書の発行',
+        'p1-f5': '四半期ごとのパフォーマンスレポート',
+        'p1-cta': 'サービス提供者として申請',
+        'p2-badge': '人気No.1',
+        'p2-name': '利用者プラン',
+        'p2-period': '月額',
+        'p2-f1': '品質スコアの照会が無制限',
+        'p2-f2': 'サービス障害をリアルタイムで検知',
+        'p2-f3': '障害発生時に自動返金',
+        'p2-f4': 'すべてのAI呼び出しの利用ログを保存',
+        'p2-f5': 'EU AI法対応レポートをワンクリック生成',
+        'p2-f6': '即時アラート通知 + 開発者向けAPI',
+        'p2-cta': '利用者プランに申し込む',
+        'p3-name': 'エンタープライズ',
+        'p3-price': '要相談',
+        'p3-period': 'ボリューム割引あり',
+        'p3-f1': '専任の紛争対応サービス',
+        'p3-f2': '自社ブランドのコンプライアンスレポート',
+        'p3-f3': '社内サーバーへのプライベートデプロイ対応',
+        'p3-f4': '評価基準のカスタマイズ',
+        'p3-f5': '法的証拠として使える監査書類',
+        'p3-f6': '専任担当者 + 法務サポート',
+        'p3-cta': 'エンタープライズ窓口へ',
+        'ea-label': '早期アクセス',
+        'ea-title': "業界標準を<br />一緒に作りましょう。",
+        'ea-body': '最初のAIサービス提供者50社と企業利用チーム20社を受け入れています。早期参加者は、品質評価の基準・認証の仕組み・返金ルールの策定に直接関わることができます。',
+        'ea-success': 'リストに追加しました！48時間以内にご連絡します。',
+        'ea-placeholder': 'your@company.com',
+        'ea-role-vendor': '提供者',
+        'ea-role-buyer': '利用者',
+        'ea-role-investor': '投資家',
+        'ea-submit': '早期アクセスを申し込む',
+        'ea-note': 'スパムは送りません。無理な売り込みもしません。まずASRENがお役に立てるかを正直にお話しします。',
+        'footer-copy': 'AIサービス品質評価 & 自動返金サービス · © 2026',
+        'footer-docs': 'ドキュメント',
+        'footer-registry': 'ディレクトリ',
+        'footer-contact': 'お問い合わせ',
+        'footer-privacy': 'プライバシーポリシー',
+      }
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update lang buttons
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      const t = translations[lang];
+
+      // Helper
+      const set = (id, val, html = false) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (html) el.innerHTML = val;
+        else el.textContent = val;
+      };
+      const setPlaceholder = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = val;
+      };
+
+      document.title = t['page-title'];
+
+      // nav
+      set('nav-problem', t['nav-problem']);
+      set('nav-how', t['nav-how']);
+      set('nav-pricing', t['nav-pricing']);
+      set('nav-cta', t['nav-cta']);
+
+      // hero
+      set('hero-badge-text', t['hero-badge']);
+      set('hero-headline', t['hero-headline'], true);
+      set('hero-sub', t['hero-sub']);
+      // heroSuccess - preserve the SVG icon
+      const heroSuccessEl = document.getElementById('heroSuccess');
+      if (heroSuccessEl) {
+        const svg = heroSuccessEl.querySelector('svg');
+        heroSuccessEl.textContent = ' ' + t['hero-success'];
+        if (svg) heroSuccessEl.prepend(svg);
+      }
+      setPlaceholder('hero-form-email', t['hero-form-placeholder']);
+      set('hero-form-btn', t['hero-form-btn']);
+      set('hero-note', t['hero-note'], true);
+
+      set('stat-1-value', t['stat-1-value']);
+      set('stat-1-label', t['stat-1-label']);
+      set('stat-2-value', t['stat-2-value']);
+      set('stat-2-label', t['stat-2-label']);
+      set('stat-3-value', t['stat-3-value']);
+      set('stat-3-label', t['stat-3-label']);
+
+      // problem
+      set('problem-label', t['problem-label']);
+      set('problem-title', t['problem-title']);
+      set('problem-sub', t['problem-sub']);
+      set('p1-title', t['p1-title']);
+      set('p1-body', t['p1-body']);
+      set('p2-title', t['p2-title']);
+      set('p2-body', t['p2-body']);
+      set('p3-title', t['p3-title']);
+      set('p3-body', t['p3-body']);
+
+      // how
+      set('how-label', t['how-label']);
+      set('how-title', t['how-title'], true);
+      set('how-sub', t['how-sub']);
+      set('s1-title', t['s1-title']);
+      set('s1-body', t['s1-body']);
+      set('s1-t1', t['s1-t1']);
+      set('s1-t2', t['s1-t2']);
+      set('s2-title', t['s2-title']);
+      set('s2-body', t['s2-body']);
+      set('s2-t1', t['s2-t1']);
+      set('s2-t2', t['s2-t2']);
+      set('s3-title', t['s3-title']);
+      set('s3-body', t['s3-body']);
+      set('s3-t1', t['s3-t1']);
+      set('s3-t2', t['s3-t2']);
+
+      // comp
+      set('comp-label', t['comp-label']);
+      set('comp-title', t['comp-title']);
+      set('comp-sub', t['comp-sub']);
+      set('th-solution', t['th-solution']);
+      set('th-does', t['th-does']);
+      set('th-misses', t['th-misses']);
+      set('r1-does', t['r1-does']); set('r1-miss', t['r1-miss']);
+      set('r2-does', t['r2-does']); set('r2-miss', t['r2-miss']);
+      set('r3-does', t['r3-does']); set('r3-miss', t['r3-miss']);
+      set('r4-does', t['r4-does']); set('r4-miss', t['r4-miss']);
+      set('r5-does', t['r5-does']); set('r5-miss', t['r5-miss']);
+      set('rasren-does', t['rasren-does']);
+      // rasren-miss has SVG inside — preserve it
+      const rasrenMissEl = document.getElementById('rasren-miss');
+      if (rasrenMissEl) {
+        const svg = rasrenMissEl.querySelector('svg');
+        rasrenMissEl.textContent = ' ' + t['rasren-miss'];
+        if (svg) rasrenMissEl.prepend(svg);
+      }
+
+      // use cases
+      set('uc-label', t['uc-label']);
+      set('uc-title', t['uc-title']);
+      set('uc-sub', t['uc-sub']);
+      set('uc1-title', t['uc1-title']); set('uc1-body', t['uc1-body']);
+      set('uc2-title', t['uc2-title']); set('uc2-body', t['uc2-body']);
+      set('uc3-title', t['uc3-title']); set('uc3-body', t['uc3-body']);
+
+      // why now
+      set('why-label', t['why-label']);
+      set('why-title', t['why-title'], true);
+      set('why-sub', t['why-sub']);
+      set('t1-head', t['t1-head']); set('t1-body', t['t1-body']);
+      set('t2-head', t['t2-head']); set('t2-body', t['t2-body']);
+      set('t3-head', t['t3-head']); set('t3-body', t['t3-body']);
+      set('t4-head', t['t4-head']); set('t4-body', t['t4-body']);
+
+      // pricing
+      set('price-label', t['price-label']);
+      set('price-title', t['price-title'], true);
+      set('price-sub', t['price-sub']);
+      set('p-v-name', t['p1-name']); set('p-v-period', t['p1-period']);
+      set('p-v-f1', t['p1-f1']); set('p-v-f2', t['p1-f2']); set('p-v-f3', t['p1-f3']); set('p-v-f4', t['p1-f4']); set('p-v-f5', t['p1-f5']);
+      set('p-v-cta', t['p1-cta']);
+      set('p-b-badge', t['p2-badge']); set('p-b-name', t['p2-name']); set('p-b-period', t['p2-period']);
+      set('p-b-f1', t['p2-f1']); set('p-b-f2', t['p2-f2']); set('p-b-f3', t['p2-f3']); set('p-b-f4', t['p2-f4']); set('p-b-f5', t['p2-f5']); set('p-b-f6', t['p2-f6']);
+      set('p-b-cta', t['p2-cta']);
+      set('p-e-name', t['p3-name']); set('p-e-price', t['p3-price']); set('p-e-period', t['p3-period']);
+      set('p-e-f1', t['p3-f1']); set('p-e-f2', t['p3-f2']); set('p-e-f3', t['p3-f3']); set('p-e-f4', t['p3-f4']); set('p-e-f5', t['p3-f5']); set('p-e-f6', t['p3-f6']);
+      set('p-e-cta', t['p3-cta']);
+
+      // early access
+      set('ea-label', t['ea-label']);
+      set('ea-title', t['ea-title'], true);
+      set('ea-body', t['ea-body']);
+      const earlySuccessEl2 = document.getElementById('earlySuccess');
+      if (earlySuccessEl2) {
+        const svg = earlySuccessEl2.querySelector('svg');
+        earlySuccessEl2.textContent = ' ' + t['ea-success'];
+        if (svg) earlySuccessEl2.prepend(svg);
+      }
+      setPlaceholder('ea-email', t['ea-placeholder']);
+
+      // role buttons - preserve SVG icons
+      const vendorBtn = document.getElementById('ea-role-vendor');
+      if (vendorBtn) {
+        const svg = vendorBtn.querySelector('svg');
+        vendorBtn.textContent = ' ' + t['ea-role-vendor'];
+        if (svg) vendorBtn.prepend(svg);
+      }
+      const buyerBtn = document.getElementById('ea-role-buyer-btn');
+      if (buyerBtn) {
+        const svg = buyerBtn.querySelector('svg');
+        buyerBtn.textContent = ' ' + t['ea-role-buyer'];
+        if (svg) buyerBtn.prepend(svg);
+      }
+      const investorBtn = document.getElementById('ea-role-investor');
+      if (investorBtn) {
+        const svg = investorBtn.querySelector('svg');
+        investorBtn.textContent = ' ' + t['ea-role-investor'];
+        if (svg) investorBtn.prepend(svg);
+      }
+
+      set('ea-submit', t['ea-submit']);
+      set('ea-note', t['ea-note']);
+
+      // footer
+      set('footer-copy', t['footer-copy']);
+      set('footer-docs', t['footer-docs']);
+      set('footer-registry', t['footer-registry']);
+      set('footer-contact', t['footer-contact']);
+      set('footer-privacy', t['footer-privacy']);
+    }
+
+    // lang button click handlers
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+  </script>
+</body>
+</html>
